@@ -32,6 +32,10 @@ The offset-zero formula already appears in Ilya Bogdanov’s 2019 answer on offs
 
 The combined source file also proves the neighboring offset identities in Conjectures 15 and 16. This repository selects Conjecture 14 as its entry point. The same file is present in the author's archive and in the companion repository for Conjecture 6. [Archived source](https://github.com/4ndrxxs/formal-combinatorics/blob/1024b8d59eca29300691c87cb92c1c1fa51940c6/sequences/KimberlingShifts.lean) · [Copy in the Conjecture 6 repository](https://github.com/4ndrxxs/kimberling-moses-conjecture-6/blob/b63b80ffbbe22d1725acae9ee6de6fd2d522478f/sequences/KimberlingShifts.lean)
 
+## English manuscript
+
+The paper gives the exact periodic difference pattern in Conjecture 14 and treats the equations in Conjecture 6 in the same notation. [English manuscript (PDF)](https://github.com/4ndrxxs/kimberling-moses-conjecture-6/blob/main/paper/main.pdf) · [LaTeX source](https://github.com/4ndrxxs/kimberling-moses-conjecture-6/blob/main/paper/complementary-sequences.tex)
+
 ## Check the proof
 
 From the repository root, with [elan](https://github.com/leanprover/elan) installed, run
