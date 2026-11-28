@@ -1,31 +1,46 @@
-# Kimberling–Moses Conjecture 14 on offset two
+# Kimberling–Moses Conjecture 14 on complementary sequences
 
-How does adding 2 to $a_n=b_{2n}+b_{4n}$ change the complementary sequence $a$?
+Adding $2$ to the defining equation of a pair of complementary sequences has a simple effect on the first sequence. Its terms increase by $2,1,1$ in a repeating cycle, starting at index zero. This repository proves that law for every index in Lean. Kimberling and Moses proposed it after computations through $n=10{,}000$. [*Complementary Equations with Advanced Subscripts*, J. Integer Sequences 24 (2021), Conjecture 14, p. 12](https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf#page=12)
 
-## Theorem
+## The theorem
 
-Compared with offset zero, $a_n$ increases by 2 at multiples of 3 and by 1 at the other indices.
+Let $(a,b)$ and $(a',b')$ each be a pair of strictly increasing sequences that partition the positive integers. Start at $n=0$, take $b_0=b'_0=1$, and impose
 
-## Proof
+$$
+a_n=b_{2n}+b_{4n},\qquad a'_n=b'_{2n}+b'_{4n}+2.
+$$
 
-The main Lean files are listed in reading order.
+Both pairs exist and are unique. Their first sequences satisfy
 
-- [KimberlingShifts](sequences/KimberlingShifts.lean)
+$$
+a'_n-a_n=\begin{cases}2 & 3\mid n,\\1 & 3\nmid n.\end{cases}
+$$
 
-## Reproduce
+| $n$ | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| $a_n$ | 2 | 10 | 17 | 23 | 31 | 38 |
+| $a'_n$ | 4 | 11 | 18 | 25 | 32 | 39 |
+| $a'_n-a_n$ | 2 | 1 | 1 | 2 | 1 | 1 |
 
-Install the Lean toolchain specified in this repository, then run these commands at the repository root.
+## How the proof works
+
+In each block $\{7n+1,\ldots,7n+7\}$, one position belongs to the first sequence and the other six belong to its complement. For offset zero the selected positions cycle through $2,3,3$. For offset two the selected position is always $4$, so $a'_n=7n+4$. The proof verifies the equations at the first nine indices and extends them by induction. Increasing $n$ by $9$ adds $63$ to the selected entry, while advancing the complement by $18$ indices adds $21$. Uniqueness identifies these constructed pairs with any solutions of the equations. Subtracting their selected entries gives the cycle. [Construction and theorem `KimberlingMoses.conjecture14`](sequences/KimberlingShifts.lean) · [Definition of a solution and proof of uniqueness](sequences/KimberlingBlocks.lean)
+
+## Earlier work and shared sources
+
+The offset-zero formula already appears in Ilya Bogdanov’s 2019 answer on offsets zero and one. The OEIS GitHub entries record the offset-zero pair. Conjecture 14 compares offsets **zero and two**. [Bogdanov’s argument](https://mathoverflow.net/questions/342867/difference-of-two-integer-sequences-all-zeros-and-ones) · [OEIS A304809](https://github.com/oeis/oeisdata/blob/091a90f51479669655f4e46343867ea2abd5d4ff/seq/A304/A304809.seq) · [OEIS A304810](https://github.com/oeis/oeisdata/blob/091a90f51479669655f4e46343867ea2abd5d4ff/seq/A304/A304810.seq)
+
+The combined source file also proves the neighboring offset identities in Conjectures 15 and 16. This repository selects Conjecture 14 as its entry point. The same file is present in the author's archive and in the companion repository for Conjecture 6. [Archived source](https://github.com/4ndrxxs/formal-combinatorics/blob/1024b8d59eca29300691c87cb92c1c1fa51940c6/sequences/KimberlingShifts.lean) · [Copy in the Conjecture 6 repository](https://github.com/4ndrxxs/kimberling-moses-conjecture-6/blob/b63b80ffbbe22d1725acae9ee6de6fd2d522478f/sequences/KimberlingShifts.lean)
+
+## Check the proof
+
+From the repository root, with [elan](https://github.com/leanprover/elan) installed, run
 
 ~~~sh
 lake exe cache get
 lake build
-lake env leanchecker -v Result
+lake env leanchecker -v KimberlingShifts
+lake env lean Result.lean
 ~~~
 
-The default build imports the proof entry points. The umbrella module also prints the axiom dependencies of the named results. [Result.lean](Result.lean)
-
-## Sources
-
-- [Reference 1](https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.pdf#page=12)
-
-The proof sources retain their original paths and contents from the [public research archive](https://github.com/4ndrxxs/formal-combinatorics/tree/1024b8d59eca29300691c87cb92c1c1fa51940c6).
+The project pins Lean 4.36.0 and its mathlib revision. The kernel command replays the module that defines `KimberlingMoses.conjecture14`. The final command prints that theorem’s axiom dependencies. [Toolchain](lean-toolchain) · [Dependency versions](lake-manifest.json) · [Result.lean](Result.lean)
